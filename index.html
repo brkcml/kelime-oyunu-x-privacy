@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gizlilik Politikası — Kelime Oyunu X</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #090a18;
+      color: #eeeeff;
+      line-height: 1.7;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f1024 0%, #15162a 100%);
+      border-bottom: 1px solid rgba(124,115,255,0.2);
+      padding: 56px 24px 48px;
+      text-align: center;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 72px;
+      height: 72px;
+      background: #7c73ff;
+      border-radius: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 0 32px rgba(124,115,255,0.5);
+    }
+
+    .logo svg { width: 40px; height: 40px; fill: white; }
+
+    .hero h1 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      background: linear-gradient(90deg, #7c73ff, #00d4aa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+    }
+
+    .hero .subtitle {
+      color: #8888aa;
+      font-size: 14px;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 4px 14px;
+      background: rgba(0,212,170,0.12);
+      border: 1px solid rgba(0,212,170,0.3);
+      border-radius: 20px;
+      font-size: 12px;
+      color: #00d4aa;
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    .lang-toggle {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 40px;
+    }
+
+    .lang-btn {
+      padding: 8px 22px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(124,115,255,0.3);
+      background: transparent;
+      color: #8888aa;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .lang-btn.active {
+      background: rgba(124,115,255,0.15);
+      border-color: #7c73ff;
+      color: #eeeeff;
+    }
+
+    .section {
+      margin-bottom: 36px;
+      background: #15162a;
+      border: 1px solid rgba(124,115,255,0.15);
+      border-radius: 18px;
+      padding: 28px 28px 24px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .icon-purple { background: rgba(124,115,255,0.15); }
+    .icon-green  { background: rgba(0,212,170,0.12); }
+    .icon-gold   { background: rgba(255,215,0,0.12); }
+    .icon-red    { background: rgba(255,82,82,0.12); }
+    .icon-blue   { background: rgba(100,180,255,0.12); }
+
+    .section h2 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #eeeeff;
+    }
+
+    .section p, .section li {
+      font-size: 14.5px;
+      color: #aaaacc;
+      margin-bottom: 8px;
+    }
+
+    .section ul {
+      padding-left: 18px;
+    }
+
+    .section li { margin-bottom: 6px; }
+
+    .highlight {
+      display: inline-block;
+      background: rgba(124,115,255,0.12);
+      border: 1px solid rgba(124,115,255,0.25);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 13px;
+      color: #ada8ff;
+      font-weight: 600;
+    }
+
+    .contact-box {
+      background: linear-gradient(135deg, rgba(124,115,255,0.1), rgba(0,212,170,0.06));
+      border: 1.5px solid rgba(124,115,255,0.25);
+      border-radius: 14px;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      transition: border-color 0.2s;
+    }
+
+    .contact-box:hover { border-color: #7c73ff; }
+
+    .contact-box .mail-icon {
+      width: 44px;
+      height: 44px;
+      background: rgba(124,115,255,0.15);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .contact-box .mail-label {
+      font-size: 12px;
+      color: #8888aa;
+      margin-bottom: 2px;
+    }
+
+    .contact-box .mail-addr {
+      font-size: 15px;
+      font-weight: 700;
+      color: #7c73ff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+    }
+
+    th {
+      text-align: left;
+      font-size: 12px;
+      color: #8888aa;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 0 0 8px 0;
+      border-bottom: 1px solid rgba(124,115,255,0.15);
+    }
+
+    td {
+      padding: 10px 0;
+      font-size: 14px;
+      color: #aaaacc;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      vertical-align: top;
+    }
+
+    td:first-child { color: #eeeeff; font-weight: 500; padding-right: 16px; width: 38%; }
+
+    .tag-yes  { color: #4caf50; font-weight: 600; }
+    .tag-no   { color: #8888aa; }
+
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      border-top: 1px solid rgba(124,115,255,0.1);
+      color: #8888aa;
+      font-size: 13px;
+    }
+
+    /* Language sections */
+    #content-en { display: none; }
+    #content-tr { display: block; }
+  </style>
+</head>
+<body>
+
+<!-- ── HERO ──────────────────────────────────────────────────────────────────── -->
+<div class="hero">
+  <div class="logo">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M2.5 4A1.5 1.5 0 0 1 4 2.5h16A1.5 1.5 0 0 1 21.5 4v11a1.5 1.5 0 0 1-1.5 1.5h-7l-4 4v-4H4A1.5 1.5 0 0 1 2.5 15V4ZM8 8.5a.75.75 0 0 0 0 1.5h1.5v2a.75.75 0 0 0 1.5 0v-2H12a.75.75 0 0 0 0-1.5H8Zm5.25.75a.75.75 0 0 1 .75-.75h2a.75.75 0 0 1 0 1.5h-.5v3a.75.75 0 0 1-1.5 0v-3h-.5a.75.75 0 0 1-.75-.75Z"/>
+    </svg>
+  </div>
+  <h1>Kelime Oyunu X</h1>
+  <p class="subtitle">Burak Çamlı tarafından geliştirilmiştir</p>
+  <span class="badge">Gizlilik Politikası / Privacy Policy</span>
+</div>
+
+<!-- ── CONTAINER ─────────────────────────────────────────────────────────────── -->
+<div class="container">
+
+  <!-- Language toggle -->
+  <div class="lang-toggle">
+    <button class="lang-btn active" onclick="showLang('tr', this)">🇹🇷 Türkçe</button>
+    <button class="lang-btn" onclick="showLang('en', this)">🇬🇧 English</button>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════ TURKISH ══ -->
+  <div id="content-tr">
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon icon-purple">📋</div>
+        <h2>Genel Bilgi</h2>
+      </div>
+      <p>Bu gizlilik politikası, <strong>Kelime Oyunu X</strong> mobil uygulamasının (bundan sonra "Uygulama" olarak anılacaktır) kişisel verilerinizi nasıl işlediğini açıklamaktadır.</p>
+      <p>Uygulamayı indirip kullanarak bu politikayı kabul etmiş sayılırsınız. Politikayı kabul etmiyorsanız uygulamayı kullanmayınız.</p>
+      <p><span class="highlight">Son güncelleme: Mayıs 2025</span></p>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon icon-green">🔒</div>
+        <h2>Topladığımız Veriler</h2>
+      </div>
+      <p>Uygulama, kullanıcılardan doğrudan hiçbir kişisel veri (ad, e-posta, telefon numarası, konum vb.) toplamamaktadır.</p>
+      <p>Ancak uygulama içinde kullanılan <strong>Google AdMob</strong> reklam hizmeti, reklam hedeflemesi amacıyla aşağıdaki verileri otomatik olarak toplayabilir:</p>
+      <ul>
+        <li>Cihaz tanımlayıcıları (Reklam Kimliği / Advertising ID)</li>
+        <li>IP adresi</li>
+        <li>Reklam etkileşim verileri (görüntüleme, tıklama)</li>
+        <li>Cihaz türü ve işletim sistemi bilgisi</li>
+      </ul>
+      <p style="margin-top:12px;">Bu verilerin toplanması ve kullanımı Google'ın gizlilik politikasına tabidir:<br>
+        <a href="https://policies.google.com/privacy" style="color:#7c73ff;">policies.google.com/privacy</a>
+      </p>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon icon-gold">💾</div>
+        <h2>Cihazda Saklanan Veriler</h2>
+      </div>
+      <p>Uygulama, oyun deneyimini sürdürmek amacıyla aşağıdaki verileri yalnızca <strong>sizin cihazınızda</strong> yerel olarak saklar. Bu veriler sunucularımıza gönderilmez veya üçüncü taraflarla paylaşılmaz:</p>
+      <table>
+        <tr><th>Veri</th><th>Amaç</th></tr>
+        <tr><td>Coin bakiyesi</td><td>Oyun içi para birimi takibi</td></tr>
+        <tr><td>Tamamlanan seviyeler</td><td>İlerleme kaydetme</td></tr>
+        <tr><td>Dil tercihi</td><td>Türkçe / İngilizce ayarı</td></tr>
+        <tr><td>Ses ayarı</td><td>Ses açık/kapalı tercihi</td></tr>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon icon-blue">🛍️</div>
+        <h2>Uygulama İçi Satın Almalar</h2>
+      </div>
+      <p>Uygulama, <strong>Google Play In-App Billing</strong> altyapısı üzerinden isteğe bağlı coin satın alma seçeneği sunmaktadır. Ödeme işlemleri tamamen Google Play tarafından gerçekleştirilir; kredi kartı veya ödeme bilgileriniz tarafımıza iletilmez. Bu bilgiler Google'ın ödeme politikasına tabidir.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon icon-purple">👶</div>
+        <h2>Çocukların Gizliliği</h2>
+      </div>
+      <p>Uygulama, 13 yaşın altındaki çocuklardan bilerek kişisel veri toplamamaktadır. Ebeveyn veya vasi olarak 13 yaşın altındaki bir çocuğun uygulamayı kullandığını düşünüyorsanız lütfen bizimle iletişime geçin.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon icon-red">🔗</div>
+        <h2>Üçüncü Taraf Bağlantılar</h2>
+      </div>
+      <p>Uygulama, Google AdMob ve Google Play Billing dışında herhangi bir üçüncü taraf analitik, takip veya sosyal medya hizmeti kullanmamaktadır. İnternete bağlantı yalnızca reklam gösterimi ve satın alma doğrulaması amacıyla kurulmaktadır.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon icon-green">📝</div>
+        <h2>Politika Değişiklikleri</h2>
+      </div>
+      <p>Bu gizlilik politikası zaman zaman güncellenebilir. Değişiklikler bu sayfada yayımlanacaktır. Uygulamayı kullanmaya devam etmeniz güncel politikayı kabul ettiğiniz anlamına gelir.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon icon-purple">✉️</div>
+        <h2>İletişim</h2>
+      </div>
+      <p style="margin-bottom:16px;">Gizlilik politikamız hakkında sorularınız için:</p>
+      <a class="contact-box" href="mailto:brkcml@gmail.com">
+        <div class="mail-icon">✉️</div>
+        <div>
+          <div class="mail-label">E-posta</div>
+          <div class="mail-addr">brkcml@gmail.com</div>
+        </div>
+      </a>
+    </div>
+
+  </div><!-- /content-tr -->
+
+  <!-- ══════════════════════════════════════════════════════ ENGLISH ══ -->
+  <div id="content-en">
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon icon-purple">📋</div>
+        <h2>Overview</h2>
+      </div>
+      <p>This privacy policy describes how the <strong>Kelime Oyunu X</strong> mobile application (hereinafter "the App") handles your personal data.</p>
+      <p>By downloading and using the App, you agree to this policy. If you do not agree, please do not use the App.</p>
+      <p><span class="highlight">Last updated: May 2025</span></p>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon icon-green">🔒</div>
+        <h2>Data We Collect</h2>
+      </div>
+      <p>The App does not directly collect any personal information from users (name, email, phone number, location, etc.).</p>
+      <p>However, <strong>Google AdMob</strong>, the advertising service used within the App, may automatically collect the following data for ad targeting purposes:</p>
+      <ul>
+        <li>Device identifiers (Advertising ID)</li>
+        <li>IP address</li>
+        <li>Ad interaction data (impressions, clicks)</li>
+        <li>Device type and operating system information</li>
+      </ul>
+      <p style="margin-top:12px;">The collection and use of this data is governed by Google's privacy policy:<br>
+        <a href="https://policies.google.com/privacy" style="color:#7c73ff;">policies.google.com/privacy</a>
+      </p>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon icon-gold">💾</div>
+        <h2>Data Stored on Device</h2>
+      </div>
+      <p>The App stores the following data <strong>locally on your device only</strong> to maintain your game experience. This data is never sent to our servers or shared with third parties:</p>
+      <table>
+        <tr><th>Data</th><th>Purpose</th></tr>
+        <tr><td>Coin balance</td><td>In-game currency tracking</td></tr>
+        <tr><td>Completed levels</td><td>Progress saving</td></tr>
+        <tr><td>Language preference</td><td>Turkish / English setting</td></tr>
+        <tr><td>Sound setting</td><td>Sound on/off preference</td></tr>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon icon-blue">🛍️</div>
+        <h2>In-App Purchases</h2>
+      </div>
+      <p>The App offers optional coin purchases through <strong>Google Play In-App Billing</strong>. All payment transactions are handled entirely by Google Play; your credit card or payment information is never transmitted to us. This information is subject to Google's payment policy.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon icon-purple">👶</div>
+        <h2>Children's Privacy</h2>
+      </div>
+      <p>The App does not knowingly collect personal data from children under the age of 13. If you are a parent or guardian and believe a child under 13 has used the App, please contact us.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon icon-red">🔗</div>
+        <h2>Third-Party Services</h2>
+      </div>
+      <p>The App uses no third-party analytics, tracking, or social media services other than Google AdMob and Google Play Billing. Internet connectivity is used solely for serving ads and validating purchases.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon icon-green">📝</div>
+        <h2>Policy Changes</h2>
+      </div>
+      <p>This privacy policy may be updated from time to time. Changes will be published on this page. Continued use of the App constitutes acceptance of the updated policy.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon icon-purple">✉️</div>
+        <h2>Contact</h2>
+      </div>
+      <p style="margin-bottom:16px;">For questions about our privacy policy:</p>
+      <a class="contact-box" href="mailto:brkcml@gmail.com">
+        <div class="mail-icon">✉️</div>
+        <div>
+          <div class="mail-label">Email</div>
+          <div class="mail-addr">brkcml@gmail.com</div>
+        </div>
+      </a>
+    </div>
+
+  </div><!-- /content-en -->
+
+</div><!-- /container -->
+
+<footer>
+  © 2025 Burak Çamlı — Kelime Oyunu X &nbsp;·&nbsp; brkcml@gmail.com
+</footer>
+
+<script>
+  function showLang(lang, btn) {
+    document.getElementById('content-tr').style.display = lang === 'tr' ? 'block' : 'none';
+    document.getElementById('content-en').style.display = lang === 'en' ? 'block' : 'none';
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
